@@ -15,5 +15,8 @@ return [
 
     'failed' => 'Email & Password is Worng!',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'hcaptcha_required' => 'Please complete the hCaptcha verification.',
+    'hcaptcha_failed' => 'Human verification failed or is unavailable. Please complete hCaptcha again and retry.',
+    'hcaptcha_unavailable' => 'Human verification is unavailable. Please contact the administrator.',
 
 ];

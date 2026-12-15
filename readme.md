@@ -7,6 +7,24 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
 </p>
 
+## Admin login hCaptcha
+
+Admin sign-in at `/admin/login` requires hCaptcha verification before credentials are checked.
+
+1. Create a site in the [hCaptcha dashboard](https://dashboard.hcaptcha.com/) and configure the hostnames used by this application.
+2. Set the matching keys in the server's `.env` file:
+
+   ```dotenv
+   HCAPTCHA_SITEKEY=your-site-key
+   HCAPTCHA_SECRET=your-secret-key
+   ```
+
+3. Run `php artisan config:cache` after setting or changing the keys.
+
+Keep the secret on the server. Only the site key is rendered in the login page. Configure both keys before deploying this change: missing keys, failed challenges, and verification service errors all block admin sign-in. The browser must allow JavaScript and access to hCaptcha, and the server must be able to reach `https://api.hcaptcha.com/siteverify` over HTTPS. Existing login throttling remains enabled.
+
+See the [hCaptcha developer guide](https://docs.hcaptcha.com/) for domain configuration and development test keys. Test keys provide no bot protection and must never be used in production.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

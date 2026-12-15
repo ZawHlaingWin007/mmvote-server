@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Setting;
+use App\Rules\HCaptcha;
 use Illuminate\Foundation\Auth\RedirectsUsers;
 use Illuminate\Foundation\Auth\ThrottlesLogins;
 use Illuminate\Http\Request;
@@ -73,6 +74,10 @@ trait AuthenticatesTrait
         $request->validate([
             $this->username() => 'required|string',
             'password' => 'required|string',
+            'h-captcha-response' => ['bail', 'required', 'string', new HCaptcha($request->ip())],
+        ], [
+            'h-captcha-response.required' => trans('auth.hcaptcha_required'),
+            'h-captcha-response.string' => trans('auth.hcaptcha_failed'),
         ]);
     }
 

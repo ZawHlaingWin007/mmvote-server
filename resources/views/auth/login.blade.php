@@ -34,6 +34,20 @@
                         </div>
                     </div>
 
+                    <div class="mb-3">
+                        @if (config('services.hcaptcha.sitekey'))
+                            <div class="h-captcha" data-sitekey="{{ config('services.hcaptcha.sitekey') }}"></div>
+                            <noscript>
+                                <p class="text-danger" role="alert">Please enable JavaScript to complete human verification.</p>
+                            </noscript>
+                        @else
+                            <p class="text-danger" role="alert">{{ __('auth.hcaptcha_unavailable') }}</p>
+                        @endif
+                        @error('h-captcha-response')
+                            <p class="text-danger mb-0" role="alert">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <div class="row">
                         <div class="col-8">
                             {{-- <div class="icheck-primary">
@@ -66,6 +80,10 @@
     <!-- /.login-box -->
 
     @include('back-partials.javascript')
+
+    @if (config('services.hcaptcha.sitekey'))
+        <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    @endif
 
 </body>
 
