@@ -30,13 +30,13 @@ class TrustProxies extends Middleware
      */
     public function handle($request, \Closure $next)
     {
-         $host = $request->getHost();
+        $host = $request->getHost();
 
         // 🚫 Block all *.mtshmyanmar.com
-        //if (preg_match('/\.mtshmyanmar\.com$/', $host)) {
-        //    abort(403, 'Access denied for this domain.');
-        //}
-	if (preg_match('/\.mcb\.com.mm$/', $host)) {
+        if (preg_match('/\.mtshmyanmar\.com$/', $host)) {
+            abort(403, 'Access denied for this domain.');
+        }
+        if (preg_match('/\.mcb\.com.mm$/', $host)) {
             abort(403, 'Access denied for this domain.');
         }
 
