@@ -25,6 +25,16 @@ Keep the secret on the server. Only the site key is rendered in the login page. 
 
 See the [hCaptcha developer guide](https://docs.hcaptcha.com/) for domain configuration and development test keys. Test keys provide no bot protection and must never be used in production.
 
+## Local Myanmar phone number library
+
+The application keeps the copied `cyberwings/myanmar-phone-number-php` package in `app/Libraries/CyberWings/`. The root `composer.json` autoloads the `CyberWings\` namespace from `app/Libraries/CyberWings/src/CyberWings/`, so Composer does not download this package from GitHub. Existing code, including `App\Classes\CustomMyanmarPhoneNumber`, uses the local copy. The library source stays outside the web document root.
+
+Deploy `composer.json`, `composer.lock`, and the entire `app/Libraries/CyberWings/` directory together, then run:
+
+```sh
+composer install --no-dev --prefer-dist --optimize-autoloader
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

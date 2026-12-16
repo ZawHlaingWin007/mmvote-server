@@ -9,7 +9,6 @@
     "license": "MIT",
     "require": {
         "php": "^8.0",
-        "cyberwings/myanmar-phone-number-php": "^0.0.3",
         "dompdf/dompdf": "2.0",
         "facade/ignition": "^2.3.6",
         "fideloper/proxy": "^4.0",
@@ -51,6 +50,7 @@
     "autoload": {
         "psr-4": {
             "App\\": "app/",
+            "CyberWings\\": "app/Libraries/CyberWings/src/CyberWings/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }
